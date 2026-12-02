@@ -46,6 +46,11 @@
     <td><p>Check if the current page is in the WordPress admin area</p>
 </td>
     </tr>
+<tr>
+    <td><a href="#trackEvent">trackEvent(name, [props])</a> ⇒ <code>void</code></td>
+    <td><p>Send an anonymous Plausible custom event. Does nothing when Plausible is not installed.</p>
+</td>
+    </tr>
 </tbody>
 </table>
 
@@ -221,4 +226,22 @@ if (isAdmin()) {
    // Disable certain interactions in admin
    config.preventClicks = false;
 }
+```
+<a name="trackEvent"></a>
+
+## trackEvent(name, [props]) ⇒ <code>void</code>
+Send an anonymous Plausible custom event. Does nothing when Plausible is not installed.
+
+**Kind**: global function  
+**Api**: <code>function</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The event name, create it as a goal in Plausible |
+| [props] | <code>Object</code> | Custom properties to send along with the event |
+
+**Example**  
+```js
+import { trackEvent } from 'parentThemeScripts/api/helpers';
+trackEvent('Newsletter signup', { location: 'footer' });
 ```

@@ -1,3 +1,23 @@
+
+## 5.69.0 - 02 December 2026
+
+### ⛰️  Features
+
+- *(LemonPost)* Extend JSON-LD graph support in LemonPost class
+- *(diagnostics)* Add plugin registration and tracking functionality
+- *(opening-hours)* Enhance block context and add support for closed days
+- Add extend_rank_math_json_ld method to enhance JSON-LD graph support
+- Add trackEvent function to documentation for custom event tracking
+
+### 📚 Documentation
+
+- *(agents)* Update skills based on past projects
+
+### ⚙️ Miscellaneous Tasks
+
+- Lint files
+- Remove unused input source_ref from publish-agents workflow
+
 ## 5.68.1 - 19 November 2026
 
 ### 🐛 Bug Fixes

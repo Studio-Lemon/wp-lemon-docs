@@ -12,6 +12,7 @@
 
 | Name | Return Type | Summary/Returns |
 | --- | --- | --- |
+| <span class="method-name">[extend_rank_math_json_ld()](#extend_rank_math_json_ld)</span> | <span class="method-type">`array`</span> | <span class="method-description">Extend the Rank Math JSON-LD graph. Override per post type.</span> |
 | <span class="method-name">[get_archive_page()](#get_archive_page)</span> | <span class="method-type">`array` or `false`</span> | <span class="method-description">Method to get the archive page for the post type.<br><br><span class="method-return"><span class="method-return-label">Returns:</span> The archive link.</span></span> |
 | <span class="method-name">[get_email()](#get_email)</span> | <span class="method-type">`string` or `false`</span> | <span class="method-description">Get the person's email address<br><br><span class="method-return"><span class="method-return-label">Returns:</span> the escaped email address or false if not set</span></span> |
 | <span class="method-name">[get_excerpt()](#get_excerpt)</span> | <span class="method-type">`string`</span> | <span class="method-description">Custom excerpt.<br><br><span class="method-return"><span class="method-return-label">Returns:</span> Returns the excerpt.</span></span> |
@@ -22,6 +23,90 @@
 
 
 ## Class Methods
+
+### extend\_rank\_math\_json\_ld()
+
+Extend the Rank Math JSON-LD graph. Override per post type.
+
+`extend_rank_math_json_ld( array $data, \RankMath\Schema\JsonLD $jsonld )`
+
+**Returns:** `array` 
+
+
+*This method is inherited from `\WP_Lemon\Classes\LemonPost`.*
+
+<div class="table-responsive">
+
+| Name | Type | Description |
+| --- | --- | --- |
+| $data | `array` | Graph entities keyed by Rank Math. |
+| $jsonld | `\RankMath\Schema\JsonLD` | Rank Math JsonLD instance. |
+
+</div>
+
+**PHP**
+
+```php
+// In a child class, e.g. an Event post type.
+public function extend_rank_math_json_ld(array $data, JsonLD $jsonld): array
+{
+ $dates = $this->get_date_range();
+
+ if (!$dates) {
+     return $data;
+ }
+
+ // A schema type configured in Rank Math wins.
+ foreach ($data as $entity) {
+     if (is_array($entity) && in_array('Event', (array) ($entity['@type'] ?? []), true)) {
+         return $data;
+     }
+ }
+
+ $canonical = $jsonld->parts['canonical'] ?? $this->link();
+
+ $event = [
+     '@type'               => 'Event',
+     '@id'                 => $canonical . '#event',
+     'name'                => $this->title(),
+     'url'                 => $canonical,
+     'startDate'           => $dates['start']['datetime'],
+     'eventStatus'         => 'https://schema.org/EventScheduled',
+     'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+     'mainEntityOfPage'    => ['@id' => $canonical . '#webpage'],
+ ];
+
+ if ($dates['end']) {
+     $event['endDate'] = $dates['end']['datetime'];
+ }
+
+ $description = trim(wp_strip_all_tags((string) $this->meta('intro')));
+
+ if ($description) {
+     $event['description'] = $description;
+ }
+
+ $location = trim((string) $this->meta('location'));
+
+ if ($location) {
+     $event['location'] = [
+         '@type'   => 'Place',
+         'name'    => $location,
+         'address' => $location,
+     ];
+ }
+
+ $jsonld->add_prop('publisher', $event, 'organizer', $data);
+ $jsonld->add_prop('thumbnail', $event, 'image', $data);
+ $jsonld->add_prop('language', $event);
+
+ $data['event'] = $event;
+
+ return $data;
+}
+```
+
+---
 
 ### get\_archive\_page()
 
