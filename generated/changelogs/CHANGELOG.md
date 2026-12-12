@@ -1,17 +1,31 @@
 
-## 5.69.0 - 02 December 2026
+## 5.70.0 - 12 December 2026
 
 ### ⛰️  Features
 
-- *(LemonPost)* Extend JSON-LD graph support in LemonPost class
-- *(diagnostics)* Add plugin registration and tracking functionality
-- *(opening-hours)* Enhance block context and add support for closed days
+- *(cli)* Add wp lemon send-diagnostics command
+- *(diagnostics)* Enhance error handling in diagnostics sending process
+- *(helper-functions)* Make sure the localized result also works in other languages
+- *(render_acf_block)* Add fluid attribute support for responsive design
+- Better secured license managing
+
+### 🐛 Bug Fixes
+
+- Correct filename in .gitattributes for twig actions export-ignore
+
+## 5.69.0 - 02 December 2026
+
+### ⛰️ Features
+
+- _(LemonPost)_ Extend JSON-LD graph support in LemonPost class
+- _(diagnostics)_ Add plugin registration and tracking functionality
+- _(opening-hours)_ Enhance block context and add support for closed days
 - Add extend_rank_math_json_ld method to enhance JSON-LD graph support
 - Add trackEvent function to documentation for custom event tracking
 
 ### 📚 Documentation
 
-- *(agents)* Update skills based on past projects
+- _(agents)_ Update skills based on past projects
 
 ### ⚙️ Miscellaneous Tasks
 
