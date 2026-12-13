@@ -2,6 +2,10 @@ name: Docs links checker
 
 on: [workflow_dispatch]
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   links-check:
     name: Link Checker
