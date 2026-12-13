@@ -18,6 +18,45 @@ This chapter will cover how to update wp-lemon projects.
 
 ## Deploy update
 
+There are two ways to get the update on the server. Use the Composer and deploy workflow method when the project supports it. The manual upload is the fallback for projects that are not on that setup.
+
+### Recommended: Composer and the spinup-deploy workflow
+
+wp-lemon and the Lemon plugins are Composer packages, served from the Studio Lemon SatisPress repository (for example `satispress/wp-lemon` and `satispress/lemon-faq`). The project root `composer.json` holds the version constraint, `composer.lock` holds the exact installed version. The server installs exactly what is in `composer.lock`, so updating a site means updating that file and deploying it.
+
+This method needs a project with:
+
+- A Bedrock structure with the child theme in `web/app/themes/`.
+- A deploy workflow in `.github/workflows/` that calls the shared [`spinup-deploy` workflow](https://github.com/Studio-Lemon/workflows/blob/main/documentation/spinup-deploy.md) from Studio-Lemon/workflows.
+- A SpinupWP server, with the SSH secrets set up as described in the workflow documentation.
+
+#### Steps
+
+1. Update the packages locally (see [Update project locally](#update-project-locally)). This updates `composer.lock`. For a single package you can also run `composer update satispress/wp-lemon`.
+2. For a new major version, change the constraint in `composer.json` first, for example `"satispress/wp-lemon": "^5.0"`. Follow the migration guide for that version, such as [Migrate to wp-lemon 5](/docs/migrations/4-5).
+3. Test the project locally.
+4. Commit `composer.json` and `composer.lock` (and any changes in your child theme).
+5. Trigger the deploy workflow of the project. How depends on the project's own workflow file: for example a push to the `staging` branch, or a manual run where you choose `staging` or `production`.
+6. Check the website after the deploy.
+
+#### What the workflow does
+
+1. Installs the Composer dependencies from `composer.lock`, with SatisPress authentication when the `SATISPRESS_TOKEN` secret is set.
+2. Uploads Bedrock, wp-lemon and the plugins to the server via rsync (everything except the child theme).
+3. Builds the child theme: copies `config.production.json` to `config.json` and runs `yarn run production`.
+4. Uploads the child theme via rsync.
+5. Clears the cache with the SpinupWP CLI.
+
+See the [spinup-deploy documentation](https://github.com/Studio-Lemon/workflows/blob/main/documentation/spinup-deploy.md) for the inputs (`environment`, `theme`, `php_version`, `node_version`), the required secrets and example workflow files.
+
+:::info
+By default, Bedrock sets `DISALLOW_FILE_MODS` to `true` outside the development environment. On sites that keep this setting, plugin and theme updates from the WordPress dashboard can't be installed. An update notice in the dashboard is only a signal: update through Composer and deploy.
+:::
+
+### Fallback: manual upload (FTP)
+
+Use this method for projects that are not set up with Composer and the spinup-deploy workflow.
+
 1. Upload vendor folder in projects root.
 2. Make a production build in your child theme by running `yarn run production`.
 3. Remove both wp-lemon and child theme folders from the server.
