@@ -12,7 +12,7 @@ This repository contains the documentation for wp-lemon, built with [Docusaurus]
 
 ### Prerequisites
 
-- Node.js 20.18.1 or higher (the deploy workflow builds with Node 24)
+- Node.js 22.11 or higher (the deploy workflow builds with Node 24)
 - npm or yarn
 
 ### Installation
