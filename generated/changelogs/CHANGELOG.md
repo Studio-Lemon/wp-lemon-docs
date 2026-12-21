@@ -1,4 +1,47 @@
 
+## 5.71.0 - 21 December 2026
+
+### ⛰️  Features
+
+- *(admin)* Remove Font Library submenu from Appearance
+- *(cli)* Let plugins register wp lemon subcommands ([#382](https://github.com/Studio-Lemon/wp-lemon/issues/382))
+- *(diagnostics)* Trigger diagnostics send on cron schedule
+
+### 🐛 Bug Fixes
+
+- *(build)* Keep Composer lock compatible with PHP 8.3
+- Rename the German translation files to de_DE ([#369](https://github.com/Studio-Lemon/wp-lemon/issues/369))
+- Update capability for support widget and improve dashboard widget rendering
+
+### 🚜 Refactor
+
+- Apply Rector code quality updates
+
+### 📚 Documentation
+
+- Update docs
+- Drop Bedrock-style project structure from the theme features ([#371](https://github.com/Studio-Lemon/wp-lemon/issues/371))
+- Refresh README for current repo layout and publishing ([#370](https://github.com/Studio-Lemon/wp-lemon/issues/370))
+
+### 🧪 Testing
+
+- Assert diagnostics upgrade hook registration
+
+### ⚙️ Miscellaneous Tasks
+
+- *(deps)* Update Composer dependencies
+- *(deps-dev)* Bump the composer-minor group with 7 updates ([#377](https://github.com/Studio-Lemon/wp-lemon/issues/377))
+- *(deps-dev)* Bump wp-plugin/fluentform from 6.2.17 to 7.0.0 ([#378](https://github.com/Studio-Lemon/wp-lemon/issues/378))
+- *(deps-dev)* Bump phpunit/phpunit from 12.5.44 to 13.5.2 ([#379](https://github.com/Studio-Lemon/wp-lemon/issues/379))
+- *(deps-dev)* Bump nesbot/carbon ([#375](https://github.com/Studio-Lemon/wp-lemon/issues/375))
+- Update packages to latest versions
+- Limit GITHUB_TOKEN permissions (S12) ([#381](https://github.com/Studio-Lemon/wp-lemon/issues/381))
+- Raise PHP minimum to 8.3, add Dependabot (C18, C19, C20) ([#372](https://github.com/Studio-Lemon/wp-lemon/issues/372))
+- Pin actions to commit SHAs (S12) ([#373](https://github.com/Studio-Lemon/wp-lemon/issues/373))
+- Require PHP 8.2 everywhere; move to stylelint 18 ([#368](https://github.com/Studio-Lemon/wp-lemon/issues/368))
+- Pin Studio-Lemon/workflows to v1 ([#367](https://github.com/Studio-Lemon/wp-lemon/issues/367))
+
+
 ## 5.70.0 - 12 December 2026
 
 ### ⛰️  Features
@@ -160,7 +203,7 @@
 ### 🐛 Bug Fixes
 
 - _(fonts)_ Update font URL path in SCSS generation for correct referencing
-- _(style)_ Prevent contact button labels wrapping on hover ([#364](https://github.com/orhun/git-cliff/issues/364))
+- _(style)_ Prevent contact button labels wrapping on hover ([#364](https://github.com/Studio-Lemon/wp-lemon/issues/364))
 
 ### 📚 Documentation
 

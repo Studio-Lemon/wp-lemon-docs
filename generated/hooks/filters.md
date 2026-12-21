@@ -2866,7 +2866,7 @@ Filters the link attributes for a wp-lemon archive page.
 | Name | Type | Description |
 | --- | --- | --- |
 | $atts | `array` | The HTML attributes applied to the menu item's `<a>` element, empty strings are ignored. |
-| $menu_item | `\WP_Post` | The current menu item. |
+| $menu_item | `\NavMenuItem` | The current menu item. |
 | $args | `\stdClass` | An object of wp_nav_menu() arguments. |
 | $depth | `int` | Depth of menu item. |
 
@@ -2907,7 +2907,7 @@ Filters the link attributes for a menu item based on the menu item ID.
 | Name | Type | Description |
 | --- | --- | --- |
 | $atts | `array` | The HTML attributes applied to the menu item's `<a>` element, empty strings are ignored. |
-| $menu_item | `\WP_Post` | The current menu item. |
+| $menu_item | `\NavMenuItem` | The current menu item. |
 | $args | `\stdClass` | An object of wp_nav_menu() arguments. |
 | $depth | `int` | Depth of menu item. |
 
