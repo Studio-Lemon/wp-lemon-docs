@@ -1,10 +1,10 @@
 {
-  "version": "5.70.0",
-  "agents_revision": "2f82f295f514af2e68fed41e6dbf45e56b321fe5b96a2331dbab7413cfaafb97",
-  "revision": 3,
-  "released_at": "2026-12-17T09:01:06Z",
-  "sha256": "2f82f295f514af2e68fed41e6dbf45e56b321fe5b96a2331dbab7413cfaafb97",
+  "version": "5.71.0",
+  "agents_revision": "8b98444ebd381b8c1d3d0a8bf339761a32d971411215a38ea5c4c379c7a3c137",
+  "revision": false,
+  "released_at": "2026-12-21T15:37:31Z",
+  "sha256": "8b98444ebd381b8c1d3d0a8bf339761a32d971411215a38ea5c4c379c7a3c137",
   "file_count": 22,
-  "source_commit": "c39644d0ee4e4deafd6204a55adf36d1e19fde40",
+  "source_commit": "7fa478b02111c2992905a18d2b4f6a499dce75c1",
   "tarball": "agents/agents.tar.gz"
 }
