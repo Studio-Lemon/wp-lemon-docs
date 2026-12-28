@@ -17,7 +17,7 @@ This class is used for the node-archive block. Can be extended for custom ajax q
 
 | Name | Return Type | Summary/Returns |
 | --- | --- | --- |
-| <span class="method-name">[encode_fields()](#encode_fields)</span> | <span class="method-type">`string`</span> | <span class="method-description">Encode block fields into a signed token that can be sent to the client and back.<br/><br/><span class="method-return"><span class="method-return-label">Returns:</span> The signed token.</span></span> |
+| <span class="method-name">[build_params()](#build_params)</span> | <span class="method-type">`array`</span> | <span class="method-description">Build archive parameters with signed immutable settings.<br/><br/><span class="method-return"><span class="method-return-label">Returns:</span> Archive parameters for the frontend.</span></span> |
 | <span class="method-name">[extra_args()](#extra_args)</span> | <span class="method-type"></span> | <span class="method-description">Add extra arguments to the query.</span> |
 | <span class="method-name">[get()](#get)</span> | <span class="method-type"></span> | <span class="method-description">Get an allowlisted protected property value.</span> |
 | <span class="method-name">[prepare()](#prepare)</span> | <span class="method-type"></span> | <span class="method-description">Prepare parameters before building the query arguments.</span> |
@@ -29,23 +29,55 @@ This class is used for the node-archive block. Can be extended for custom ajax q
 
 ## Class Methods
 
-### encode\_fields()
+### build\_params()
 
-Encode block fields into a signed token that can be sent to the client and back.
+Build archive parameters with signed immutable settings.
 
-The signature prevents the client from tampering with the values.
+**since** 5.72.0
 
-`encode_fields( array $fields )`
+`build_params( array $settings, ?array $count = null )`
 
-**Returns:** `string` The signed token.
+**Returns:** `array` Archive parameters for the frontend.
 
 <div class="table-responsive">
 
 | Name | Type | Description |
 | --- | --- | --- |
-| $fields | `array` | The block field values. |
+| $settings | `array` | Archive settings; postType is required. |
+| $count | `array` or `null` | Initial total and posts_loaded values. |
 
 </div>
+
+**PHP**
+
+```php
+use WP_Lemon\Classes\Generic_Ajax_Query;
+use function WP_Lemon\API\archive_query;
+use function WP_Lemon\API\get_total_posts;
+
+$items = archive_query('event', 12);
+$count = get_total_posts('event', null === $items ? 0 : count($items));
+$holder_classes = 'col-12 col-md-6 col-lg-4';
+$args = [
+    'items'          => $items,
+    'count'          => $count,
+    'card_type'      => 'event',
+    'columns'        => 3,
+    'holder_classes' => $holder_classes,
+    'show_load_more' => ! $count['loadmore_disabled'],
+    'link'           => true,
+    'params'         => Generic_Ajax_Query::build_params(
+        [
+            'postType'     => 'event',
+            'cardType'     => 'event',
+            'cardClasses'  => $holder_classes,
+            'postsPerPage' => 12,
+        ],
+        $count
+    ),
+];
+return array_merge($context, $args);
+```
 
 ---
 

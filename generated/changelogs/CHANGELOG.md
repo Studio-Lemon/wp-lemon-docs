@@ -1,15 +1,43 @@
+## 5.72.0 - 28 December 2026
 
-## 5.71.0 - 21 December 2026
+### ⛰️ Features
 
-### ⛰️  Features
-
-- *(admin)* Remove Font Library submenu from Appearance
-- *(cli)* Let plugins register wp lemon subcommands ([#382](https://github.com/Studio-Lemon/wp-lemon/issues/382))
-- *(diagnostics)* Trigger diagnostics send on cron schedule
+- _(generic-ajax-query)_[**breaking**] Add signed archive parameter builder. Custom archive blocks need to implement it. See [docs](https://studio-lemon.github.io/wp-lemon-docs/docs/reference/classes/generic-ajax-query) for usage.
 
 ### 🐛 Bug Fixes
 
-- *(build)* Keep Composer lock compatible with PHP 8.3
+- _(security)_ Harden license form, block output and protected content ([#389](https://github.com/Studio-Lemon/wp-lemon/issues/389))
+- Prevent nested links in card blocks
+- Load more for post types with an overview block ([#390](https://github.com/Studio-Lemon/wp-lemon/issues/390))
+- Add validation for publicly queryable post types in AJAX queries
+- Secure archive requests and handle failures
+- Default animation anchor to null
+- Set default alt in cards on true but keep it false on node overview and node latest blocks
+- Fix missing media size for smallest images
+
+### 📚 Documentation
+
+- Update signed archive settings reference
+
+### ⚙️ Miscellaneous Tasks
+
+- _(deps-dev)_ Bump the composer-minor group with 3 updates ([#388](https://github.com/Studio-Lemon/wp-lemon/issues/388))
+- _(deps-dev)_ Bump wp-plugin/advanced-custom-fields ([#385](https://github.com/Studio-Lemon/wp-lemon/issues/385))
+- _(deps-dev)_ Bump the composer-minor group with 3 updates ([#384](https://github.com/Studio-Lemon/wp-lemon/issues/384))
+- Update language
+- Lint
+
+## 5.71.0 - 21 December 2026
+
+### ⛰️ Features
+
+- _(admin)_ Remove Font Library submenu from Appearance
+- _(cli)_ Let plugins register wp lemon subcommands ([#382](https://github.com/Studio-Lemon/wp-lemon/issues/382))
+- _(diagnostics)_ Trigger diagnostics send on cron schedule
+
+### 🐛 Bug Fixes
+
+- _(build)_ Keep Composer lock compatible with PHP 8.3
 - Rename the German translation files to de_DE ([#369](https://github.com/Studio-Lemon/wp-lemon/issues/369))
 - Update capability for support widget and improve dashboard widget rendering
 
@@ -29,11 +57,11 @@
 
 ### ⚙️ Miscellaneous Tasks
 
-- *(deps)* Update Composer dependencies
-- *(deps-dev)* Bump the composer-minor group with 7 updates ([#377](https://github.com/Studio-Lemon/wp-lemon/issues/377))
-- *(deps-dev)* Bump wp-plugin/fluentform from 6.2.17 to 7.0.0 ([#378](https://github.com/Studio-Lemon/wp-lemon/issues/378))
-- *(deps-dev)* Bump phpunit/phpunit from 12.5.44 to 13.5.2 ([#379](https://github.com/Studio-Lemon/wp-lemon/issues/379))
-- *(deps-dev)* Bump nesbot/carbon ([#375](https://github.com/Studio-Lemon/wp-lemon/issues/375))
+- _(deps)_ Update Composer dependencies
+- _(deps-dev)_ Bump the composer-minor group with 7 updates ([#377](https://github.com/Studio-Lemon/wp-lemon/issues/377))
+- _(deps-dev)_ Bump wp-plugin/fluentform from 6.2.17 to 7.0.0 ([#378](https://github.com/Studio-Lemon/wp-lemon/issues/378))
+- _(deps-dev)_ Bump phpunit/phpunit from 12.5.44 to 13.5.2 ([#379](https://github.com/Studio-Lemon/wp-lemon/issues/379))
+- _(deps-dev)_ Bump nesbot/carbon ([#375](https://github.com/Studio-Lemon/wp-lemon/issues/375))
 - Update packages to latest versions
 - Limit GITHUB_TOKEN permissions (S12) ([#381](https://github.com/Studio-Lemon/wp-lemon/issues/381))
 - Raise PHP minimum to 8.3, add Dependabot (C18, C19, C20) ([#372](https://github.com/Studio-Lemon/wp-lemon/issues/372))
@@ -41,15 +69,14 @@
 - Require PHP 8.2 everywhere; move to stylelint 18 ([#368](https://github.com/Studio-Lemon/wp-lemon/issues/368))
 - Pin Studio-Lemon/workflows to v1 ([#367](https://github.com/Studio-Lemon/wp-lemon/issues/367))
 
-
 ## 5.70.0 - 12 December 2026
 
-### ⛰️  Features
+### ⛰️ Features
 
-- *(cli)* Add wp lemon send-diagnostics command
-- *(diagnostics)* Enhance error handling in diagnostics sending process
-- *(helper-functions)* Make sure the localized result also works in other languages
-- *(render_acf_block)* Add fluid attribute support for responsive design
+- _(cli)_ Add wp lemon send-diagnostics command
+- _(diagnostics)_ Enhance error handling in diagnostics sending process
+- _(helper-functions)_ Make sure the localized result also works in other languages
+- _(render_acf_block)_ Add fluid attribute support for responsive design
 - Better secured license managing
 
 ### 🐛 Bug Fixes
