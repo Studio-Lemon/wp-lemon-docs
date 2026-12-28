@@ -96,60 +96,64 @@ public function block_context($context): array
 
 ### Block that displays a post archive with load more button
 
-Take a look at the `news-overview.php` block in the parent theme. You will again find a method block_context() that will query the data from the database and add it to the block context.
+The parent theme's `node-overview` block already does this for every post type with `enable_overview_block`. Build your own block only when you need something that block can't do.
+
+`Generic_Ajax_Query::build_params()` signs the settings of the archive, so visitors can't change them. Since wp-lemon 5.72.0 the load more button only works with these signed settings.
 
 ```php lineNumbers=true
+namespace WP_Lemon\Child\Blocks;
+
+use HighGround\Bulldozer\BlockRendererV2 as BlockRenderer;
+use WP_Lemon\Classes\Generic_Ajax_Query;
+
+use function WP_Lemon\API\archive_query;
+use function WP_Lemon\API\get_total_posts;
+
+// Inside your block class:
 public function block_context($context): array
 {
-   $items = archive_query('news', 6); // query the news posttype
-   $count = get_total_posts('news', count($items)); // get a count array that feeds information to the postholder.
-   $show_filter = false;
-   $terms = [];
-
-   if ($this->get_field('show_filter') == true) {
-      $show_filter = true;
-      $terms = get_terms('category', array('hide_empty' => true));
-   }
+   $amount         = 6;
+   $holder_classes = 'col-12 col-md-6 col-lg-4';
+   $items          = archive_query('news', $amount); // query the news posttype
+   $loaded         = null === $items ? 0 : count($items);
+   $count          = get_total_posts('news', $loaded); // total and loaded amount for the load more button.
 
    // add notification when no posts are found.
-   if ($items->found_posts == 0) {
-      self::add_notification(__('You haven\'t added any news yet, so this block will be empty.', 'wp-lemon'), 'warning');
+   if (0 === $loaded) {
+      $this->add_notification(__('You haven\'t added any news yet, so this block will be empty.', 'wp-lemon'), 'warning');
    }
 
    $args = [
       'items'          => $items,
-      'nav'            => true,
       'count'          => $count,
-      'post_type'      => 'news',
       'card_type'      => 'news',
-      'show_filter'    => $show_filter,
-      'terms'          => $terms,
-      'holder_classes' => 'col-12 col-md-6 col-lg-4',
-      'InnerBlocks'    => self::create_inner_blocks(false, $template, 'crd__content'),
+      'columns'        => 3,
+      'holder_classes' => $holder_classes,
+      'show_load_more' => ! $count['loadmore_disabled'],
+      'params'         => Generic_Ajax_Query::build_params(
+         [
+            'postType'     => 'news',
+            'cardType'     => 'news',
+            'cardClasses'  => $holder_classes,
+            'columns'      => 3,
+            'postsPerPage' => $amount,
+         ],
+         $count
+      ),
    ];
 
    return array_merge($context, $args);
 }
 ```
 
-The linked `blocks/news-overview.twig` file will include `components/archive-loop.twig` that will display the initial posts and setup everything for receiving new posts via an ajax call.
+Include `components/archive-loop.twig` in the twig file of your block. It displays the initial posts and sets everything up for loading more posts via ajax.
 
-When reusing above code make sure to:
+When reusing the code above make sure to:
 
-- set the post type correctly
+- set the post type correctly, both in the queries and in `build_params()`
 - create a new card twig file
-- include the `components/archive-loop.twig` inside your twig file that is linked to your block.
-- Update the notice to inform the administrator/editors of the website when no posts are found of the posttype you want to query.
-- include the right functions in your file like so
-
-```php lineNumbers=true
-namespace WP_Lemon\Child\Blocks;
-
-use HighGround\Bulldozer\BlockRenderer;
-
-++ use function WP_Lemon\API\archive_query;
-++ use function WP_Lemon\API\get_total_posts;
-```
+- set `enable_overview_block` to `true` on the post type if it has no public pages, otherwise loading more posts is refused
+- update the notice to inform the administrator/editors of the website when no posts are found of the posttype you want to query.
 
 ### Block with custom assets
 
